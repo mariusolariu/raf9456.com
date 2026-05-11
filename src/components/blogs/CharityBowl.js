@@ -1,6 +1,4 @@
 import React from "react";
-import { Image } from "antd";
-import "../../styles/BlogArticle.css";
 
 const CharityBowl = () => {
   return (
@@ -20,7 +18,12 @@ const CharityBowl = () => {
       </p>
 
       <div>
-        <Image src="./images/charityBowl.jpg" className="responsive-image" />
+        <img
+          src="/images/charityBowl.jpg"
+          alt="The RAF 9456 charity bowl, made from a Piper Cherokee propeller hub set on a Hawker Hunter bulkhead plinth."
+          loading="lazy"
+          className="responsive-image"
+        />
         <p className="textAroundImage">
           This bowl isn't just any ordinary vessel; it carries a history and
           significance that is deeply intertwined with the values of Freemasonry
@@ -30,18 +33,18 @@ const CharityBowl = () => {
           repurposing. The wooden knobs are made from mahogany sourced from RAF
           Belize during the expansion of Butcher Radar, adding a touch of exotic
           history to the piece.
-          <br></br>
-          <br></br>
+          <br />
+          <br />
           The propeller itself has a story—it clocked nearly 7,000 hours of
           flight time, with its dents and marks serving as reminders of its
           service. Despite its weathered exterior, the metal was polished enough
           to engrave the names of the thirty-one founding members of our lodge,
           forever etching their dedication into this emblem of charity. The bowl
           was generously presented to the lodge by Worshipful Brother Merrill M.
-          Elliott, a founder member, on April 1st, 1992, symbolizing the lodge’s
+          Elliott, a founder member, on April 1st, 1992, symbolizing the lodge's
           commitment to helping those in need.
-          <br></br>
-          <br></br>
+          <br />
+          <br />
           But this bowl is more than a symbol; it is a functional tool in our
           charitable efforts. Inside the hollowed-out propeller stubs, covered
           by brass plates, are £50 notes. These funds are always at the ready
@@ -49,8 +52,8 @@ const CharityBowl = () => {
           as part of our guiding principles, these notes must be replaced within
           two lodge meetings, ensuring that the bowl remains perpetually filled
           and ready to serve.
-          <br></br>
-          <br></br>
+          <br />
+          <br />
           The story behind the propeller is a poignant one. It comes from a
           Piper Cherokee, which met with an unfortunate mishap. During a routine
           landing, the pilot experienced severe cramp in his left calf, causing

@@ -1,11 +1,9 @@
 import React from "react";
-import "../../styles/BlogArticle.css";
-import { Image } from "antd";
 
 const RoadToFM = () => {
   return (
     <>
-      <h1 class="centerBlogTitle">
+      <h1 className="centerBlogTitle">
         The road to Freemasonry: A Journey into Freemasonry
       </h1>
       <h3>Introducing myself to the Lodge and the Lodge to Halton House</h3>
@@ -54,23 +52,29 @@ const RoadToFM = () => {
       </p>
 
       <div>
-        <Image src="./images/haltonEstate.png" className="responsive-image" />
+        <img
+          src="/images/haltonEstate.png"
+          alt="Halton House — Alfred Rothschild's country home, later the RAF Halton Officers' Mess."
+          loading="lazy"
+          className="responsive-image"
+        />
         <p className="textAroundImage">
           The famous Rothschild family settled in Buckinghamshire during the
           nineteenth century with five family homes being built. Only Waddesdon
           Manor and Halton House survive today. Building Halton House took just
           three years, and it was opened in 1884. The house was used almost
           every weekend by Alfred to entertain his family and guests, anyone and
-          everyone who was worthy was invited to enjoy Alfred’s amazing
+          everyone who was worthy was invited to enjoy Alfred's amazing
           hospitality for the weekend. Each Friday morning, Alfred would have
           £1,000 delivered to his London house (in notes and gold sovereigns) to
-          cover the costs for the weekend’s entertaining! That would equate to
+          cover the costs for the weekend's entertaining! That would equate to
           just over £155,000 today! After the initial purchase of the estate,
           further purchases increased the size of the estate to about 3,250
           acres. Notable regular guests included Prince Albert, later to become
           King Edward VII, and it was usual for a Mrs Lily Langtry to be on the
-          same guest list when the heir to the throne was present! <br></br>
-          <br></br>
+          same guest list when the heir to the throne was present!
+          <br />
+          <br />
           The first military link to Halton House came with the threat of war in
           Europe in 1913. Alfred offered free access to his estate to his friend
           Lord Kitchener, and later gave all the famous beech trees to be used

@@ -1,209 +1,138 @@
-import React, { useState } from "react";
-import "./App.css";
-import Home from "./components/Home";
-import MyHeader from "./components/MyHeader";
+import React, { useState, useEffect } from "react";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import Hero from "./components/Hero";
 import About from "./components/About";
+import Values from "./components/Values";
+import HeritageBanner from "./components/HeritageBanner";
+import JoinSteps from "./components/JoinSteps";
 import Meetings from "./components/Meetings";
-import Officers from "./components/Officers";
-import YoungMasons from "./components/YoungMasons";
+import FAQ from "./components/FAQ";
+import StoriesTeaser from "./components/StoriesTeaser";
+import Contact from "./components/Contact";
 import Blog from "./components/Blog";
 import Privacy from "./components/Privacy";
-import Contact from "./components/Contact";
-import { Flex, Layout, Button, Menu, Drawer } from "antd";
-import { MenuOutlined } from "@ant-design/icons";
-import MyFooter from "./components/MyFooter";
-import {
-  HOME,
-  ABOUT,
-  MEETINGS,
-  CONTACT,
-  OFFICERS,
-  YOUNG_MASONS,
-  PRIVACY,
-  BLOG,
-} from "./components/constants";
-const { Header, Content, Footer } = Layout;
+import { HOME, BLOG, PRIVACY, HOME_SECTION_IDS } from "./components/constants";
 
-const items = [
-  {
-    label: (
-      <span style={{ fontSize: "medium" }}>
-        <strong> Home </strong>{" "}
-      </span>
-    ),
-    key: HOME,
-  },
-  {
-    label: (
-      <span style={{ fontSize: "medium" }}>
-        <strong> About Us </strong>{" "}
-      </span>
-    ),
-    key: ABOUT,
-  },
-  {
-    label: (
-      <span style={{ fontSize: "medium" }}>
-        <strong> Meetings </strong>{" "}
-      </span>
-    ),
-    key: MEETINGS,
-  },
-  {
-    label: (
-      <span style={{ fontSize: "medium" }}>
-        <strong> Officers </strong>{" "}
-      </span>
-    ),
-    key: OFFICERS,
-  },
-  {
-    label: (
-      <span style={{ fontSize: "medium" }}>
-        <strong> Contact Us </strong>{" "}
-      </span>
-    ),
-    key: CONTACT,
-  },
-  {
-    label: (
-      <span style={{ fontSize: "medium" }}>
-        <strong> Young Masons Squadron </strong>{" "}
-      </span>
-    ),
-    key: YOUNG_MASONS,
-  },
-  {
-    label: (
-      <span style={{ fontSize: "medium" }}>
-        <strong> Blog </strong>{" "}
-      </span>
-    ),
-    key: BLOG,
-  },
-  {
-    label: (
-      <span style={{ fontSize: "medium" }}>
-        <strong> Privacy Policy </strong>{" "}
-      </span>
-    ),
-    key: PRIVACY,
-  },
-];
+const THEME = "midnight";
+const HERO_BG = "royal";
+const FONTS = "classical";
+const SCROLLSPY_OFFSET = 120;
+const BACK_BUTTON_STYLE = {
+  background: "transparent",
+  border: 0,
+  color: "var(--gold-deep)",
+  fontFamily: "var(--font-mono)",
+  fontSize: "0.78rem",
+  letterSpacing: "0.18em",
+  textTransform: "uppercase",
+  cursor: "pointer",
+  padding: "12px 0",
+};
 
-const App = () => {
-  const [activePage, setActivePage] = useState(HOME);
-  const [menuMobileVisible, setMobileMenuVisible] = useState(false);
+function BackToHome({ onView }) {
+  return (
+    <div style={{ background: "var(--paper-2)", padding: "32px 0 0" }}>
+      <div className="container">
+        <button onClick={() => onView(HOME)} style={BACK_BUTTON_STYLE}>
+          ← Back to home
+        </button>
+      </div>
+    </div>
+  );
+}
 
-  const updateActivePage = ({ key }) => {
-    setActivePage(key);
-    onClose();
-  };
+function App() {
+  const [view, setView] = useState(HOME);
+  const [activeSection, setActiveSection] = useState(HOME);
 
-  const showDrawer = () => {
-    setMobileMenuVisible(true);
-  };
+  useEffect(() => {
+    const root = document.documentElement;
+    root.setAttribute("data-theme", THEME);
+    root.setAttribute("data-hero-bg", HERO_BG);
+    root.setAttribute("data-fonts", FONTS);
+  }, []);
 
-  const onClose = () => {
-    setMobileMenuVisible(false);
-  };
+  useEffect(() => {
+    if (view !== HOME) return undefined;
+    const onScroll = () => {
+      let current = HOME_SECTION_IDS[0];
+      for (const id of HOME_SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= SCROLLSPY_OFFSET) current = id;
+      }
+      setActiveSection(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [view]);
 
-  let middleComponent = <Home></Home>;
-
-  switch (activePage) {
-    case HOME:
-      middleComponent = <Home></Home>;
-      break;
-
-    case ABOUT:
-      middleComponent = <About></About>;
-      break;
-
-    case MEETINGS:
-      middleComponent = <Meetings></Meetings>;
-      break;
-
-    case OFFICERS:
-      middleComponent = <Officers></Officers>;
-      break;
-
-    case CONTACT:
-      middleComponent = <Contact></Contact>;
-      break;
-
-    case YOUNG_MASONS:
-      middleComponent = <YoungMasons></YoungMasons>;
-      break;
-
-    case BLOG:
-      middleComponent = <Blog></Blog>;
-      break;
-
-    case PRIVACY:
-      middleComponent = <Privacy></Privacy>;
-      break;
-
-    default:
-      middleComponent = <Home></Home>;
-  }
+  useEffect(() => {
+    if (view !== HOME) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [view]);
 
   return (
-    <Flex gap="middle" wrap>
-      <Layout>
-        <MyHeader></MyHeader>
-
-        <Header>
-          <div className="mobileHidden">
-            <Menu
-              theme={"dark"}
-              mode="horizontal"
-              defaultSelectedKeys={["1"]}
-              items={items}
-              onClick={updateActivePage}
-            ></Menu>
-          </div>
-          <Button
-            className="mobileVisible"
-            type="primary"
-            onClick={() => showDrawer()}
-            style={{ marginTop: "1rem" }}
-          >
-            <MenuOutlined />
-            &nbsp;<strong>Menu</strong>
-          </Button>
-
-          <Drawer
-            title={
-              <span style={{ fontSize: "large" }}>
-                {" "}
-                <strong>Menu</strong>{" "}
-              </span>
-            }
-            placement="right"
-            onClose={() => onClose()}
-            open={menuMobileVisible}
-          >
-            <Menu
-              mode="vertical"
-              defaultSelectedKeys={["1"]}
-              items={items}
-              onClick={updateActivePage}
-            ></Menu>
-          </Drawer>
-        </Header>
-
-        <Content className="contentStyle">
-          <div className="root">
-            <div className="main-content">{middleComponent}</div>
-          </div>
-        </Content>
-
-        <Footer className="footerStyle">
-          <MyFooter></MyFooter>
-        </Footer>
-      </Layout>
-    </Flex>
+    <>
+      <Header activeSection={activeSection} view={view} onView={setView} />
+      <main id="main">
+        {view === HOME && (
+          <>
+            <Hero />
+            <About />
+            <Values />
+            <HeritageBanner />
+            <section className="section section--paper2" style={{ paddingTop: 0 }}>
+              <div className="container">
+                <div className="split">
+                  <div>
+                    <p className="eyebrow">Joining us</p>
+                    <h2>The path from interest to initiation.</h2>
+                    <p className="lede">
+                      Membership is open to any man over 18, irrespective of race or
+                      religion. You don't have to be an RAF veteran — only to share
+                      an interest in aviation.
+                    </p>
+                    <p>
+                      Learn more in the{" "}
+                      <a
+                        href="https://drive.google.com/file/d/1xE50b5PK-mOv0f_LD4UvsDL95fVOqpZI/view"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        introductory pack ↗
+                      </a>
+                      .
+                    </p>
+                  </div>
+                  <JoinSteps />
+                </div>
+              </div>
+            </section>
+            <Meetings />
+            <FAQ />
+            <StoriesTeaser onView={setView} />
+            <Contact />
+          </>
+        )}
+        {view === BLOG && (
+          <>
+            <BackToHome onView={setView} />
+            <Blog />
+          </>
+        )}
+        {view === PRIVACY && (
+          <>
+            <BackToHome onView={setView} />
+            <Privacy />
+          </>
+        )}
+      </main>
+      <Footer onView={setView} />
+    </>
   );
-};
+}
 
 export default App;

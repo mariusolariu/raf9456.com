@@ -1,73 +1,69 @@
 import React, { useState } from "react";
-import { Layout, Menu } from "antd";
 import RoadToFM from "./blogs/RoadToFM";
-import "../styles/Blog.css";
 import CharityBowl from "./blogs/CharityBowl";
 import TheRAF from "./blogs/TheRAF";
 
-const { Sider, Content } = Layout;
+export const ARTICLES = [
+  {
+    id: "road-to-fm",
+    title: "The Road to Freemasonry",
+    subtitle: "Introducing myself to the Lodge and the Lodge to Halton House.",
+    Component: RoadToFM,
+  },
+  {
+    id: "charity-bowl",
+    title: "The Story Behind the Charity Bowl",
+    subtitle: "Masonic charity in action at RAF 9456 Lodge.",
+    Component: CharityBowl,
+  },
+  {
+    id: "the-raf",
+    title: "The Royal Air Force – my part in its downfall",
+    subtitle: "With apologies to Spike Milligan.",
+    Component: TheRAF,
+  },
+];
 
-const Blog = () => {
-  const [activeBlogArticleIndex, setActiveBlogArticleIndex] = useState("1");
-
-  const handleMenuClick = ({ key }) => {
-    switch (key) {
-      case "1":
-        setActiveBlogArticleIndex("1");
-        break;
-
-      case "2":
-        setActiveBlogArticleIndex("2");
-        break;
-
-      case "3":
-        setActiveBlogArticleIndex("3");
-        break;
-      default:
-        setActiveBlogArticleIndex(RoadToFM);
-    }
-  };
-
-  let blogComponent = <RoadToFM></RoadToFM>;
-
-  switch (activeBlogArticleIndex) {
-    case "1":
-      blogComponent = <RoadToFM></RoadToFM>;
-      break;
-
-    case "2":
-      blogComponent = <CharityBowl></CharityBowl>;
-      break;
-
-    case "3":
-      blogComponent = <TheRAF></TheRAF>;
-      break;
-
-    default:
-      blogComponent = <RoadToFM></RoadToFM>;
-  }
+function Blog() {
+  const [activeId, setActiveId] = useState(ARTICLES[0].id);
+  const article = ARTICLES.find((a) => a.id === activeId) || ARTICLES[0];
+  const ArticleBody = article.Component;
 
   return (
-    <Layout hasSider>
-      <Sider collapsible width={220}>
-        <div className="demo-logo-vertical" />
-        <Menu theme="dark" mode="inline" onClick={handleMenuClick}>
-          <Menu.Item key="1">{"The Road to Freemasonry"}</Menu.Item>
-          <Menu.Item key="2">The Charity Bowl</Menu.Item>
-          <Menu.Item key="3">
-            The Royal Air Force – my part in its downfall, with apologies to
-            Spike Milligan
-          </Menu.Item>
-        </Menu>
-      </Sider>
+    <section className="section">
+      <div className="container">
+        <div style={{ maxWidth: "65ch" }}>
+          <p className="eyebrow">From the Lodge</p>
+          <h2>Stories &amp; reflections.</h2>
+          <p className="lede">
+            Reflections from the brethren — on the road to Freemasonry, the symbols we
+            hold dear, and lives shaped by the Service.
+          </p>
+        </div>
 
-      <Layout>
-        <Content style={{ overflow: "initial", padding: 0, margin: 0 }}>
-          <div className="blogContentDiv">{blogComponent}</div>
-        </Content>
-      </Layout>
-    </Layout>
+        <div className="blog-layout">
+          <nav aria-label="Articles">
+            <ul className="blog-list">
+              {ARTICLES.map((a) => (
+                <li key={a.id}>
+                  <button
+                    aria-current={activeId === a.id ? "true" : "false"}
+                    onClick={() => setActiveId(a.id)}
+                  >
+                    <span>{a.title}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <article className="blog-article fade-in" key={article.id}>
+            <ArticleBody />
+          </article>
+        </div>
+      </div>
+    </section>
   );
-};
+}
 
 export default Blog;
