@@ -59,7 +59,7 @@ function Contact() {
       <div className="container">
         <div style={{ maxWidth: "68ch" }}>
           <p className="eyebrow">Get in touch</p>
-          <h2>Pop in, give us a ring, or drop us a line.</h2>
+          <h2>Drop us a line.</h2>
           <p className="lede" style={{ color: "var(--paper-2)" }}>
             Whether you're a Mason wishing to visit, or simply curious about
             Freemasonry, we'd be delighted to hear from you. Visitors are always welcome

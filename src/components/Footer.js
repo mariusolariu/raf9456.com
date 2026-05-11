@@ -16,22 +16,11 @@ function Footer({ onView }) {
                 marginBottom: 22,
               }}
             >
-              <span
-                style={{
-                  width: 44,
-                  height: 44,
-                  display: "grid",
-                  placeItems: "center",
-                  background: "var(--paper)",
-                  borderRadius: "50%",
-                }}
-              >
-                <img
-                  src="/images/raf9456LogoMini.png"
-                  alt=""
-                  style={{ width: 30, height: 30 }}
-                />
-              </span>
+              <img
+                src="/images/raf9456logo.png"
+                alt=""
+                style={{ height: 56, width: "auto" }}
+              />
               <div>
                 <div
                   style={{

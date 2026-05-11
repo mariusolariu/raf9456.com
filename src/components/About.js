@@ -38,14 +38,6 @@ function About() {
               You don't have to be an RAF veteran to join us — only to share an interest
               in the spirit of the Service.
             </blockquote>
-            <a
-              className="btn btn--ghost"
-              href="https://www.youtube.com/embed/PLwPnUvHdyk"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Watch our story <span className="arrow" aria-hidden="true">↗</span>
-            </a>
           </div>
         </div>
       </div>

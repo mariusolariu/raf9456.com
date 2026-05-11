@@ -265,7 +265,7 @@ p  { margin: 0 0 1em; text-wrap: pretty; }
   flex: none;
 }
 .brand__mark {
-  width: 56px; height: 56px;
+  width: 72px; height: 72px;
   display: grid; place-items: center;
   background: transparent;
   flex: none;
@@ -287,14 +287,14 @@ p  { margin: 0 0 1em; text-wrap: pretty; }
   margin-top: 4px;
 }
 @media (max-width: 520px) {
-  .nav { height: 72px; gap: 12px; }
-  .brand__mark { width: 44px; height: 44px; }
+  .nav { height: 78px; gap: 12px; }
+  .brand__mark { width: 56px; height: 56px; }
   .brand__name { font-size: 1.05rem; }
   .brand__sub { font-size: 0.6rem; letter-spacing: 0.16em; }
 }
 @media (max-width: 380px) {
   .brand__name { font-size: 0.95rem; }
-  .brand__mark { width: 40px; height: 40px; }
+  .brand__mark { width: 48px; height: 48px; }
 }
 
 .nav__links { display: none; align-items: center; gap: 4px; list-style: none; padding: 0; margin: 0; }
@@ -467,8 +467,9 @@ em, i, cite, dfn, address { font-style: normal; }
   width: 100%;
   max-width: 380px;
   margin: 0 auto;
+  align-self: start;
   display: grid; place-items: start center;
-  padding-top: 10%;
+  padding-top: 8%;
   border: 1px solid rgba(184, 146, 76, 0.4);
   background:
     radial-gradient(ellipse at center, rgba(184, 146, 76, 0.08), transparent 70%),
@@ -480,7 +481,7 @@ em, i, cite, dfn, address { font-style: normal; }
 }
 .hero__crest::after { inset: 22px; border-color: rgba(184, 146, 76, 0.15); }
 .hero__crest img {
-  width: 88%; height: auto; position: relative; z-index: 2;
+  width: 96%; height: auto; position: relative; z-index: 2;
   filter: drop-shadow(0 12px 24px rgba(0,0,0,.35));
 }
 .hero__crest__motto {
@@ -919,7 +920,7 @@ em, i, cite, dfn, address { font-style: normal; }
   position: absolute; inset: 0;
   width: 100%; height: 100%;
   object-fit: cover;
-  object-position: center 50%;
+  object-position: center 44%;
   z-index: 0;
 }
 .heritage-banner__overlay {
@@ -941,11 +942,12 @@ em, i, cite, dfn, address { font-style: normal; }
 }
 .heritage-banner__motto {
   font-family: var(--font-mono);
-  font-size: 0.82rem; letter-spacing: 0.34em;
+  font-size: 1.1rem; letter-spacing: 0.4em;
   text-transform: uppercase;
+  font-weight: 600;
   color: #f0d488;
   margin: 0;
-  text-shadow: 0 1px 2px rgba(0, 20, 45, 0.9), 0 0 14px rgba(0, 20, 45, 0.6);
+  text-shadow: 0 1px 2px rgba(0, 20, 45, 0.95), 0 0 18px rgba(0, 20, 45, 0.7);
 }
 .heritage-banner__quote {
   font-family: var(--font-display);
@@ -969,7 +971,7 @@ em, i, cite, dfn, address { font-style: normal; }
 @media (max-width: 600px) {
   .heritage-banner { height: 420px; }
   .heritage-banner__overlay { padding-bottom: 28px; }
-  .heritage-banner img { object-position: 60% 35%; }
+  .heritage-banner img { object-position: center 37%; }
 }
 
 /* ---------- Utility ---------- */
@@ -989,6 +991,7 @@ em, i, cite, dfn, address { font-style: normal; }
 /* Brighter gold on dark backgrounds — meets WCAG AA contrast on var(--ink). */
 .section--ink .btn:not(.btn--ghost) { background: #e9c97a; color: #0A2249; }
 .section--ink .btn:not(.btn--ghost):hover { background: var(--paper); color: var(--ink); }
+.section--ink .contact-card dt { color: #e9c97a; }
 .footer-top h4 { color: #e9c97a; }
 
 /* Heading-order overrides: step/contact-card subheadings render h3 semantically

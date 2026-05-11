@@ -17,9 +17,6 @@ function HeritageBanner() {
           <p className="heritage-banner__quote">
             Eighty-four years on, the same skies, the same silhouette.
           </p>
-          <p className="heritage-banner__caption">
-            Spitfire TD314 · P-FX over the Warwickshire countryside
-          </p>
         </div>
       </div>
     </section>
