@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
@@ -12,7 +12,9 @@ import StoriesTeaser from "./components/StoriesTeaser";
 import Contact from "./components/Contact";
 import Blog from "./components/Blog";
 import Privacy from "./components/Privacy";
-import { HOME, BLOG, PRIVACY, HOME_SECTION_IDS } from "./components/constants";
+import { HOME, BLOG, PRIVACY, GALLERY, HOME_SECTION_IDS } from "./components/constants";
+
+const Gallery = React.lazy(() => import("./components/Gallery"));
 
 const THEME = "midnight";
 const HERO_BG = "royal";
@@ -127,6 +129,14 @@ function App() {
           <>
             <BackToHome onView={setView} />
             <Privacy />
+          </>
+        )}
+        {view === GALLERY && (
+          <>
+            <BackToHome onView={setView} />
+            <Suspense fallback={<div style={{ minHeight: "60vh" }} />}>
+              <Gallery />
+            </Suspense>
           </>
         )}
       </main>

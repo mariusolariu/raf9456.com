@@ -1,5 +1,4 @@
-import React from "react";
-import { NAV_ITEMS, PRIVACY } from "./constants";
+import { NAV_ITEMS, PRIVACY, GALLERY } from "./constants";
 import { scrollToId } from "../utils/scroll";
 
 function Footer({ onView }) {
@@ -22,13 +21,7 @@ function Footer({ onView }) {
                 style={{ height: 56, width: "auto" }}
               />
               <div>
-                <div
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontSize: "1.3rem",
-                    color: "var(--paper)",
-                  }}
-                >
+                <div className="brand__name" style={{ fontSize: "1.3rem", color: "var(--paper)" }}>
                   RAF Lodge 9456
                 </div>
                 <div
@@ -64,6 +57,17 @@ function Footer({ onView }) {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="#gallery"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onView(GALLERY);
+                  }}
+                >
+                  Gallery
+                </a>
+              </li>
               <li>
                 <a
                   href="#privacy"

@@ -21,3 +21,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Gallery originals — keep out of git; only commit optimized outputs
+/public/images/raf_gallery/
