@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { NAV_ITEMS, HOME, PRIVACY, GALLERY } from "./constants";
+import { NAV_ITEMS, HOME, PRIVACY } from "./constants";
 import { scrollToId } from "../utils/scroll";
 import TextSizeControl from "./TextSizeControl";
 
@@ -48,12 +48,6 @@ function Header({ activeSection, view, onView }) {
     onView(PRIVACY);
   };
 
-  const onGalleryClick = (e) => {
-    e.preventDefault();
-    setOpen(false);
-    onView(GALLERY);
-  };
-
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -75,15 +69,6 @@ function Header({ activeSection, view, onView }) {
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="#gallery"
-                  aria-current={view === GALLERY ? "page" : undefined}
-                  onClick={onGalleryClick}
-                >
-                  Gallery
-                </a>
-              </li>
             </ul>
           </nav>
           <div className="nav__tools">
@@ -142,11 +127,6 @@ function Header({ activeSection, view, onView }) {
               </a>
             </li>
           ))}
-          <li>
-            <a href="#gallery" onClick={onGalleryClick}>
-              Gallery <span aria-hidden="true">→</span>
-            </a>
-          </li>
           <li>
             <a href="#privacy" onClick={onPrivacyClick}>
               Privacy <span aria-hidden="true">→</span>

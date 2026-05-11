@@ -53,10 +53,10 @@ function Gallery() {
   const remaining = total - featured.length;
 
   return (
-    <section className="section">
+    <section className="section section--paper2" id="gallery">
       <div className="container">
         <p className="eyebrow">Gallery</p>
-        <h1>Moments from the Lodge.</h1>
+        <h2>Moments from the Lodge.</h2>
         <p className="lede" style={{ maxWidth: "56ch" }}>
           A handful of highlights from our archive of {total} photographs.
           Open any image to browse the full collection — swipe or use the

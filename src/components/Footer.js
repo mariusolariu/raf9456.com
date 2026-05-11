@@ -1,4 +1,4 @@
-import { NAV_ITEMS, PRIVACY, GALLERY } from "./constants";
+import { NAV_ITEMS, PRIVACY } from "./constants";
 import { scrollToId } from "../utils/scroll";
 
 function Footer({ onView }) {
@@ -57,17 +57,6 @@ function Footer({ onView }) {
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="#gallery"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onView(GALLERY);
-                  }}
-                >
-                  Gallery
-                </a>
-              </li>
               <li>
                 <a
                   href="#privacy"

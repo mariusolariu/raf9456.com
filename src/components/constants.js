@@ -1,7 +1,6 @@
 export const HOME = "home";
 export const BLOG = "blog";
 export const PRIVACY = "privacy";
-export const GALLERY = "gallery";
 
 export const NAV_ITEMS = [
   { id: "home", label: "Home" },
@@ -10,6 +9,7 @@ export const NAV_ITEMS = [
   { id: "meetings", label: "Meetings" },
   { id: "faq", label: "FAQ" },
   { id: "blog", label: "Stories" },
+  { id: "gallery", label: "Gallery" },
   { id: "contact", label: "Contact" },
 ];
 

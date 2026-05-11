@@ -31,12 +31,12 @@ function About() {
             </p>
             <p>
               Today, the Lodge carries on the traditions of the founders, with visits to
-              bases and a RAF centric culture which boasts the camaraderie of the RAF
-              together with a unique RAF identity and spirt.
+              bases and an RAF centric culture which boasts the camaraderie of the RAF
+              together with a unique RAF identity and spirit.
             </p>
             <blockquote className="pullquote">
               You don't have to be an RAF veteran to join us — only to share an interest
-              in the spirit of the Service.
+              in aviation.
             </blockquote>
           </div>
         </div>

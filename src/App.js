@@ -12,7 +12,7 @@ import StoriesTeaser from "./components/StoriesTeaser";
 import Contact from "./components/Contact";
 import Blog from "./components/Blog";
 import Privacy from "./components/Privacy";
-import { HOME, BLOG, PRIVACY, GALLERY, HOME_SECTION_IDS } from "./components/constants";
+import { HOME, BLOG, PRIVACY, HOME_SECTION_IDS } from "./components/constants";
 
 const Gallery = React.lazy(() => import("./components/Gallery"));
 
@@ -116,6 +116,9 @@ function App() {
             <Meetings />
             <FAQ />
             <StoriesTeaser onView={setView} />
+            <Suspense fallback={<div style={{ minHeight: "60vh" }} />}>
+              <Gallery />
+            </Suspense>
             <Contact />
           </>
         )}
@@ -129,14 +132,6 @@ function App() {
           <>
             <BackToHome onView={setView} />
             <Privacy />
-          </>
-        )}
-        {view === GALLERY && (
-          <>
-            <BackToHome onView={setView} />
-            <Suspense fallback={<div style={{ minHeight: "60vh" }} />}>
-              <Gallery />
-            </Suspense>
           </>
         )}
       </main>
